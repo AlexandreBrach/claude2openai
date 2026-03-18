@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    volumes:
+      - ./backend/code:/svc/app
+      - code:/home/node/code
+      - claude:/home/node/.claude
+      - $CLAUDE_JSON_LOCATION:/home/node/.claude.json
+    ports:
+      - $APPLICATION_PORT:8080
+    command: yarn start:dev
+    restart: on-failure
+
+volumes:
+  claude:
+    driver: local
+    driver_opts:
+      type: none
+      device: $HOST_CLAUDE
+      o: bind
+  code:
+    driver: local
+    driver_opts:
+      type: none
+      device: $CODE_LOCATION
+      o: bind
